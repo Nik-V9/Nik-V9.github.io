@@ -182,6 +182,50 @@
     }
   },
   {
+    "id": "avm",
+    "short_title": "AVM",
+    "title": "Autoregressive View Model (AVM)",
+    "authors": [
+      "Jensen Zhou",
+      "Samuel Rota Bulò",
+      "Denis Rozumny",
+      "Duncan Zauss",
+      "Peter Hedman",
+      "Nikhil Keetha",
+      "Philip Torr",
+      "Christian Rupprecht",
+      "Andrea Vedaldi",
+      "Peter Kontschieder"
+    ],
+    "release_date": "2026-11-17",
+    "display_month": "2026-12",
+    "venue": "arXiv preprint · 2026",
+    "url": "https://autoregressive-view-model.github.io/",
+    "summary": "AVM generates videos along chosen camera paths without building an explicit 3D model. To keep the scene consistent, it retrieves relevant views from input images or videos and from earlier clips it generated.",
+    "highlighted": false,
+    "links": [
+      [
+        "Project",
+        "https://autoregressive-view-model.github.io/"
+      ],
+      [
+        "Paper",
+        "https://arxiv.org/abs/2611.23417"
+      ]
+    ],
+    "sources": [
+      "https://autoregressive-view-model.github.io/",
+      "https://arxiv.org/abs/2611.23417"
+    ],
+    "media": {
+      "poster": "/assets/media/avm.webp",
+      "video": "/assets/media/avm.mp4",
+      "width": 640,
+      "height": 360,
+      "alt": "A photograph of a bicycle in deep snow serves as the starting view for AVM’s camera path."
+    }
+  },
+  {
     "id": "mapsplat",
     "short_title": "MapSplat",
     "title": "MapSplat: Feed-Forward Geometry Beyond Visible Surfaces",

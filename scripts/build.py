@@ -99,10 +99,11 @@ def homepage():
     body += '<nav class="tabs" aria-label="Sections">' + ''.join(
         f'<a class="tab" id="tab-{id}" href="#{id}">{label}</a>' for id, label in TABS) + '</nav>'
     sections = {}
-    sections['featured-research'] = ('<p class="section-intro">Selected work by month of release. '
+    research.sort(key=lambda p: p.get('display_month', p['release_date'][:7]), reverse=True)
+    sections['featured-research'] = ('<p class="section-intro">'
         + link('Full publication list on Google Scholar', profile['scholar']) + '.</p>'
         + '<div class="research-list">'
-        + ''.join(research_row(p) for p in sorted(research, key=lambda p: p['release_date'][:7], reverse=True))
+        + ''.join(research_row(p) for p in research)
         + '</div><p class="selected-note">A few works are <span class="highlight-key">highlighted</span>. '
           '* indicates equal contribution.</p>')
     sections['awards'] = activities(data['awards'])

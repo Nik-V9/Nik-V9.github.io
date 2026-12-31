@@ -11,7 +11,7 @@ copy at `assets/pdf/Nikhil_CV.pdf` until it is explicitly replaced.
 - `sections/*.tex`: education, experience, awards, research descriptions and links, press, talks,
   projects, service, and outreach. These are ordinary editable LaTeX files, not generated at build time.
 - `research.bib`: titles, complete author lists, publication dates, and venue/status lines for the
-  17 selected works. The `note` field is the venue/status line shown in the CV. `author+an` marks
+  18 selected works. The `note` field is the venue/status line shown in the CV. `author+an` marks
   the CV author with `me` and equal contributors with `equal`; these annotations control bold text
   and asterisks. Pomelo and Hyperscape use corporate team attribution as public demos.
 

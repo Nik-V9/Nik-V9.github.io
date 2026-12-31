@@ -26,7 +26,8 @@ Open http://127.0.0.1:8000/. Never edit `_site`: it is generated and ignored by 
 - `content/legacy-publications.bib`: preserved bibliography from the old site; not published in the generated site.
 - `templates/page.html`, `assets/site/style.css`, and `assets/site/site.js`: page shell, visual design, and progressive enhancement.
 
-Research sorts by month of first public release (`release_date`), newest first. Within each month, JSON order determines display order.
+Research sorts by month of first public release (`release_date`), newest first. Set `display_month` (YYYY-MM)
+to group a paper with another month's work while retaining its release date. Within a month, JSON order determines display order.
 The `highlighted` flag changes styling, never order. `equal_contribution` lists the exact author names to mark.
 When intentionally changing the selected research set, update its selection checks in `scripts/check.py`.
 The two demo entries use team attribution instead of a fabricated publication author list.

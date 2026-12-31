@@ -142,13 +142,14 @@ def check(base):
         page.locator('#anyloc').scroll_into_view_if_needed()
         page.wait_for_function('document.querySelector("#multiperspective video").paused')
         checks.append('Media: visible autoplay, pause/resume, offscreen pause, inactive-panel pause')
-        # Check playback and duration against the four original videos.
-        for key, seconds in [('memor', 128), ('surround', 127.1), ('loopmap', 23.96), ('mapsplat', 24.75)]:
+        # Check playback and duration against the original videos.
+        for key, seconds in [('memor', 128), ('surround', 127.1), ('loopmap', 23.96),
+                             ('avm', 114.92), ('mapsplat', 24.75)]:
             video = page.locator(f'#{key} video')
             video.scroll_into_view_if_needed()
             page.wait_for_function('(v) => v.currentTime > 0 && !v.paused', arg=video.element_handle())
             assert abs(video.evaluate('(v) => v.duration') - seconds) < 0.1, key
-        checks.append('All four December teasers play at their full duration')
+        checks.append('All five recent teasers play at their full duration')
         # Scroll every row into view and wait for its poster to decode.
         for row in page.locator('.research-row').all():
             row.scroll_into_view_if_needed()

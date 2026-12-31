@@ -6,10 +6,10 @@ Local build and Chrome checks for the December 2026 update. Earlier checks are d
 
 - Python standard-library build completes without network access or third-party packages.
 - 63 HTML pages generated, including the homepage, legacy redirects, news archive, and error page.
-- Exactly 17 research entries, 11 highlighted works, and seven tab panels.
+- Exactly 18 research entries, 11 highlighted works, and seven tab panels.
 - Both content and browser checks verify rendered highlights against the content settings,
   so changing the selected works does not require editing a fixed list in the checks.
-- Research sorts by release month. December 2026 starts with Memor, SURROUND, LoopMap, then MapSplat.
+- The December group starts with Memor, SURROUND, LoopMap, AVM, then MapSplat. AVM retains its November release date.
 - All generated local links, fragments, images, fonts, video paths, and required files resolve.
 - The website PDF matches `cv/Nikhil_Varma_Keetha_CV.pdf` byte for byte.
 - The exact requested footer is present.
@@ -25,7 +25,7 @@ Headless Chrome, December 2026
 - Videos play while visible and pause offscreen and in inactive tabs. Pause/resume controls work.
 - Reduced motion and data-saving preferences prevent automatic video loading; explicit play still works.
 - Blocked autoplay leaves the poster and play control available.
-- All 17 research posters decode. The four new videos play and match the original durations.
+- All 18 research posters decode. The five new videos play and match the original durations.
 - All content remains visible with JavaScript disabled; printing exposes all seven sections.
 - No JavaScript errors or failing local requests during the browser run.
 

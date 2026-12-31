@@ -47,6 +47,21 @@
       "processing": "Silent H.264 at the original frame rate, 640 px wide, faststart. WebP poster at 12 s."
     },
     {
+      "id": "avm",
+      "source_page": "https://autoregressive-view-model.github.io/",
+      "credit": "Project authors",
+      "files": [
+        "/assets/media/avm.webp",
+        "/assets/media/avm.mp4"
+      ],
+      "original_urls": [
+        "https://autoregressive-view-model.github.io/assets/videos/284037186abe062c-avm_teaser.mp4",
+        "https://autoregressive-view-model.github.io/assets/images/184a899d716fa023-avm_teaser_poster.jpg"
+      ],
+      "selection": "Full project teaser, 114.92 s.",
+      "processing": "Silent H.264 at the original 24 fps, 512 px wide, faststart. Original project poster converted to 640 px WebP."
+    },
+    {
       "id": "mapsplat",
       "source_page": "https://meharkhurana03.github.io/mapsplat/",
       "credit": "Project authors",

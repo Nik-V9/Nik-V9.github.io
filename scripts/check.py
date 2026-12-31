@@ -49,8 +49,8 @@ class Document(HTMLParser):
 def check():
     errors = []
     research = json.loads((ROOT / 'content/research.json').read_text())
-    december = ['memor', 'surround', 'loopmap', 'mapsplat']
-    expected = {*december, 'mapanything', 'ufm', 'any4d', 'multiperspective', 'hyperscape', 'flowr',
+    latest = ['memor', 'surround', 'loopmap', 'avm', 'mapsplat']
+    expected = {*latest, 'mapanything', 'ufm', 'any4d', 'multiperspective', 'hyperscape', 'flowr',
                 'rayfronts', 'raven', 'visafe', 'mapitanywhere', 'splatam', 'anyloc', 'foundloc'}
     highlights = {p['id'] for p in research if p.get('highlighted') is True}
     if len(research) != len(expected) or {p['id'] for p in research} != expected:
@@ -59,6 +59,8 @@ def check():
         if type(paper.get('highlighted')) is not bool:
             errors.append(f'Highlight flag must be a boolean: {paper["id"]}')
         date.fromisoformat(paper['release_date'])
+        if 'display_month' in paper:
+            date.fromisoformat(paper['display_month'] + '-01')
         if not paper.get('authors') and not paper.get('team'):
             errors.append(f'Missing attribution: {paper["id"]}')
         if not paper['summary'] or not paper['venue']:
@@ -90,10 +92,11 @@ def check():
                 errors.append(f'{path.relative_to(OUT)}: Missing fragment {ref}')
     home = docs.get(OUT / 'index.html')
     if home:
-        expected_order = [(p['id'], p['release_date']) for p in sorted(research, key=lambda p: p['release_date'][:7], reverse=True)]
+        ordered = sorted(research, key=lambda p: p.get('display_month', p['release_date'][:7]), reverse=True)
+        expected_order = [(p['id'], p['release_date']) for p in ordered]
         if home.rows != expected_order:
-            errors.append('Rendered research is not in release-date order')
-        if [key for key, date_str in expected_order if date_str.startswith('2026-12')] != december:
+            errors.append('Rendered research order or release dates differ from content settings')
+        if [p['id'] for p in ordered if p.get('display_month', p['release_date'][:7]) == '2026-12'] != latest:
             errors.append('Unexpected December 2026 research order')
         if home.highlights != highlights:
             errors.append('Rendered highlights differ from content settings')
