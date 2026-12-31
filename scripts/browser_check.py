@@ -10,6 +10,35 @@ RESULTS = ROOT / 'test-results'
 LABELS = ['Featured Research', 'Awards', 'Press', 'Talks', 'Service', 'Outreach', 'Projects']
 
 
+def check_bylines(page, research, *, full=False):
+    bylines = page.locator('.author-list').evaluate_all('''lists => lists.map(list => {
+        const row = list.parentElement;
+        const names = [...list.querySelectorAll('.author')];
+        const visible = names.filter(name => name.getClientRects().length);
+        const button = row.querySelector('button');
+        return {
+            id: list.closest('article').id,
+            all: names.map(name => name.textContent.replace(/^, /, '')),
+            hidden: names.length - visible.length,
+            owner: !!list.querySelector('strong').getClientRects().length,
+            lines: Math.round(row.offsetHeight / parseFloat(getComputedStyle(row).lineHeight)),
+            button: button?.offsetWidth ? button.textContent : ''
+        };
+    })''')
+    papers = {paper['id']: paper for paper in research if paper.get('authors')}
+    assert len(bylines) == len(papers)
+    for row in bylines:
+        paper = papers[row['id']]
+        assert row['all'] == [name + ('*' if name in paper.get('equal_contribution', []) else '')
+                              for name in paper['authors']], row
+        assert row['owner'], row
+        if full:
+            assert not row['hidden'] and not row['button'], row
+        else:
+            assert row['lines'] <= 2, row
+            assert row['button'] == (f"+ {row['hidden']} more" if row['hidden'] else ''), row
+
+
 def check(base):
     RESULTS.mkdir(exist_ok=True)
     research = json.loads((ROOT / 'content/research.json').read_text())
@@ -26,7 +55,8 @@ def check(base):
             page.set_viewport_size({'width': width, 'height': 1000})
             page.goto(base, wait_until='networkidle')
             page.evaluate('document.fonts.ready')
-            assert page.locator('.research-row').count() == 13
+            assert page.locator('.research-row').count() == len(research)
+            check_bylines(page, research)
             rendered_highlights = page.locator('.research-row.highlighted').evaluate_all('(rows) => rows.map(row => row.id)')
             assert set(rendered_highlights) == highlights
             for label in LABELS:
@@ -40,6 +70,24 @@ def check(base):
             checks.append(f'All seven panels at {width}px: no page overflow, correct selection')
         page.set_viewport_size({'width': 1440, 'height': 1000})
         page.goto(base)
+        toggle = page.locator('#memor .author-toggle')
+        toggle.wait_for()
+        desktop_label = toggle.inner_text()
+        toggle.press('Enter')
+        assert toggle.get_attribute('aria-expanded') == 'true'
+        assert toggle.inner_text() == 'Show less'
+        assert page.locator('#memor .author:visible').count() == len(research[0]['authors'])
+        toggle.press('Space')
+        assert toggle.get_attribute('aria-expanded') == 'false'
+        page.set_viewport_size({'width': 360, 'height': 1000})
+        page.wait_for_function("label => document.querySelector('#memor .author-toggle').innerText !== label",
+                               arg=desktop_label)
+        check_bylines(page, research)
+        assert page.locator('#rayfronts .author-gap').is_visible()
+        page.set_viewport_size({'width': 1440, 'height': 1000})
+        page.wait_for_function("label => document.querySelector('#memor .author-toggle').innerText === label",
+                               arg=desktop_label)
+        checks.append('Bylines: two lines, full names, hidden counts, keyboard expansion and resize')
         page.get_by_role('tab', name='Featured Research', exact=True).focus()
         page.keyboard.press('ArrowRight')
         assert page.get_by_role('tab', name='Awards', exact=True).get_attribute('aria-selected') == 'true'
@@ -77,6 +125,7 @@ def check(base):
         checks.append('Reduced motion: posters only, no automatic video downloads')
         page.emulate_media(media='print')
         assert page.locator('.panel:visible').count() == 7
+        check_bylines(page, research, full=True)
         checks.append('Print: all seven sections visible')
         page.emulate_media(media='screen', reduced_motion='no-preference')
         page.goto(base + '#featured-research')
@@ -93,16 +142,24 @@ def check(base):
         page.locator('#anyloc').scroll_into_view_if_needed()
         page.wait_for_function('document.querySelector("#multiperspective video").paused')
         checks.append('Media: visible autoplay, pause/resume, offscreen pause, inactive-panel pause')
+        # Check playback and duration against the four original videos.
+        for key, seconds in [('memor', 128), ('surround', 127.1), ('loopmap', 23.96), ('mapsplat', 24.75)]:
+            video = page.locator(f'#{key} video')
+            video.scroll_into_view_if_needed()
+            page.wait_for_function('(v) => v.currentTime > 0 && !v.paused', arg=video.element_handle())
+            assert abs(video.evaluate('(v) => v.duration') - seconds) < 0.1, key
+        checks.append('All four December teasers play at their full duration')
         # Scroll every row into view and wait for its poster to decode.
         for row in page.locator('.research-row').all():
             row.scroll_into_view_if_needed()
             row.locator('img').evaluate('(img) => img.decode()')
-        checks.append('All 13 research posters decode')
+        checks.append(f'All {len(research)} research posters decode')
         plain_context = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
         plain = plain_context.new_page()
         plain.goto(base)
         assert plain.locator('.panel:visible').count() == 7
-        assert plain.locator('.research-row').count() == 13
+        assert plain.locator('.research-row').count() == len(research)
+        check_bylines(plain, research, full=True)
         assert plain.evaluate('document.documentElement.scrollWidth <= innerWidth')
         checks.append('JavaScript disabled: all content and anchor navigation available')
         blocked_context = browser.new_context(viewport={'width': 1440, 'height': 1000})

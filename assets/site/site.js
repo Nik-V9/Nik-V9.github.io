@@ -115,6 +115,72 @@
   });
   selectPanel(panelFromHash());
   document.documentElement.classList.add('js-tabs');
+
+  function setupByline(list) {
+    const byline = list.parentElement;
+    const authors = [...list.children];
+    const me = authors.findIndex(author => author.querySelector('strong'));
+    const title = byline.closest('article').querySelector('.paper-title').textContent;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'author-toggle';
+    button.setAttribute('aria-controls', list.id);
+    button.hidden = true;
+    byline.append(button);
+    let expanded = false;
+    let omitted = 0;
+
+    function render() {
+      byline.classList.toggle('collapsed', !expanded);
+      button.setAttribute('aria-expanded', String(expanded));
+      button.textContent = expanded ? 'Show less' : `+ ${omitted} more`;
+      button.setAttribute('aria-label', expanded ? `Show less of the author list for ${title}`
+        : `Show ${omitted} more ${omitted === 1 ? 'author' : 'authors'} for ${title}`);
+    }
+
+    function fit() {
+      if (!byline.clientWidth) return;
+      const limit = 2 * parseFloat(getComputedStyle(byline).lineHeight) + 1;
+      byline.classList.remove('collapsed');
+      button.hidden = true;
+      if (byline.offsetHeight <= limit) return;
+
+      // Measure whole names with the actual button, keeping the profile owner in order.
+      list.querySelector('.author-gap')?.remove();
+      authors.forEach(author => author.classList.remove('omitted'));
+      omitted = 0;
+      button.hidden = false;
+      byline.classList.add('collapsed');
+      for (let i = authors.length - 1; i >= 0; i--) {
+        if (i === me) continue;
+        authors[i].classList.add('omitted');
+        button.textContent = `+ ${++omitted} more`;
+        if (i === me - 1) {
+          const gap = document.createElement('span');
+          gap.className = 'author-gap';
+          gap.textContent = ', …';
+          authors[me].before(gap);
+        }
+        if (i === 0 && me > 0) list.querySelector('.author-gap').textContent = '…';
+        if (byline.offsetHeight <= limit) break;
+      }
+      render();
+    }
+
+    button.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+    });
+    let width;
+    const observer = new ResizeObserver(([entry]) => {
+      if (width === entry.contentRect.width) return;
+      width = entry.contentRect.width;
+      fit();
+    });
+    observer.observe(byline);
+    document.fonts.ready.then(fit);
+  }
+  if ('ResizeObserver' in window) document.querySelectorAll('.author-list').forEach(setupByline);
   window.addEventListener('popstate', () => selectPanel(panelFromHash()));
   window.addEventListener('hashchange', () => selectPanel(panelFromHash()));
   document.addEventListener('visibilitychange', syncAll);

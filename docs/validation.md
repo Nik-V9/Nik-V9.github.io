@@ -1,22 +1,22 @@
-# Website validation — September 2026
+# Website validation — December 2026
 
-Local validation for the September 2026 website release, including the final content edits.
+Local build and Chrome checks for the December 2026 update. Earlier checks are dated below.
 
 ## Build and content
 
 - Python standard-library build completes without network access or third-party packages.
 - 63 HTML pages generated, including the homepage, legacy redirects, news archive, and error page.
-- Exactly 13 research entries, seven highlighted works, and seven tab panels.
+- Exactly 17 research entries, 11 highlighted works, and seven tab panels.
 - Both content and browser checks verify rendered highlights against the content settings,
   so changing the selected works does not require editing a fixed list in the checks.
-- Research is ordered by first public release; publication venues are independent of sorting.
+- Research sorts by release month. December 2026 starts with Memor, SURROUND, LoopMap, then MapSplat.
 - All generated local links, fragments, images, fonts, video paths, and required files resolve.
-- The current CV PDF is byte-for-byte identical to the version on the original `master` branch.
+- The website PDF matches `cv/Nikhil_Varma_Keetha_CV.pdf` byte for byte.
 - The exact requested footer is present.
 
 ## Browser checks
 
-Chrome 152.0.7977.84:
+Headless Chrome, December 2026
 
 - All seven panels checked at 360, 390, 768, 1024, and 1440px widths; no page-level horizontal overflow.
 - Keyboard arrow navigation, wraparound, Home/End, selected-tab focus, and shareable fragments pass.
@@ -25,11 +25,11 @@ Chrome 152.0.7977.84:
 - Videos play while visible and pause offscreen and in inactive tabs. Pause/resume controls work.
 - Reduced motion and data-saving preferences prevent automatic video loading; explicit play still works.
 - Blocked autoplay leaves the poster and play control available.
-- All 13 research posters decode correctly.
+- All 17 research posters decode. The four new videos play and match the original durations.
 - All content remains visible with JavaScript disabled; printing exposes all seven sections.
 - No JavaScript errors or failing local requests during the browser run.
 
-WebKit 26.5 with iPhone 13 emulation:
+WebKit 26.5 with iPhone 13 emulation, September 2026
 
 - All seven panels render without page-level overflow.
 - Muted inline autoplay, tap-to-pause/resume, and inactive-panel pause pass.
@@ -42,7 +42,7 @@ results live in the ignored `test-results/` directory.
 
 These are browser and device-emulation checks, not tests on physical phones or tablets.
 
-## External links
+## External links — September 2026
 
 Checked 92 distinct homepage destinations. The old IBM hackathon repository returned 404 and was
 replaced with the verified public repository under `Nik-V9`, including its legacy redirect.

@@ -5,6 +5,63 @@
   },
   "research": [
     {
+      "id": "memor",
+      "source_page": "https://facebookresearch.github.io/memor/",
+      "credit": "Project authors",
+      "files": [
+        "/assets/media/memor.webp",
+        "/assets/media/memor.mp4"
+      ],
+      "original_urls": [
+        "https://video.twimg.com/amplify_video/2135474698649501696/vid/avc1/1920x1080/4ch9vFOed1dsQbuE.mp4?tag=29"
+      ],
+      "selection": "Full X video supplied by the author, 128 s.",
+      "processing": "Silent H.264 at the original frame rate, 512 px wide, faststart. WebP poster at 35 s."
+    },
+    {
+      "id": "surround",
+      "source_page": "https://facebookresearch.github.io/surround/",
+      "credit": "Project authors",
+      "files": [
+        "/assets/media/surround.webp",
+        "/assets/media/surround.mp4"
+      ],
+      "original_urls": [
+        "https://video.twimg.com/amplify_video/2131435653636165632/vid/avc1/1920x1080/BIxx0fy840VNUZ3T.mp4?tag=29"
+      ],
+      "selection": "Full X video supplied by the author, 127.1 s.",
+      "processing": "Silent H.264 at the original frame rate, 512 px wide, faststart. WebP poster at 45 s."
+    },
+    {
+      "id": "loopmap",
+      "source_page": "https://facebookresearch.github.io/loopmap/",
+      "credit": "Project authors",
+      "files": [
+        "/assets/media/loopmap.webp",
+        "/assets/media/loopmap.mp4"
+      ],
+      "original_urls": [
+        "https://video.twimg.com/amplify_video/2129944780365074432/vid/avc1/1920x1080/pVBgBqJhnZX-hTAq.mp4?tag=29"
+      ],
+      "selection": "Full X video supplied by the author, 23.96 s.",
+      "processing": "Silent H.264 at the original frame rate, 640 px wide, faststart. WebP poster at 12 s."
+    },
+    {
+      "id": "mapsplat",
+      "source_page": "https://meharkhurana03.github.io/mapsplat/",
+      "credit": "Project authors",
+      "files": [
+        "/assets/media/mapsplat.webp",
+        "/assets/media/mapsplat.mp4"
+      ],
+      "original_urls": [
+        "https://meharkhurana03.github.io/mapsplat/assets/teaser/teaser.mp4",
+        "https://meharkhurana03.github.io/mapsplat/assets/teaser/teaser_poster.jpg"
+      ],
+      "selection": "Full project teaser, 24.75 s.",
+      "processing": "Full-length silent H.264 at original frame rate, 640 px wide, faststart. Original project poster converted to 640 px WebP."
+    },
+    {
       "id": "multiperspective",
       "source_page": "https://ethanweber.me/",
       "credit": "Project authors",

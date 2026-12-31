@@ -49,11 +49,12 @@ class Document(HTMLParser):
 def check():
     errors = []
     research = json.loads((ROOT / 'content/research.json').read_text())
-    expected = {'mapanything', 'ufm', 'any4d', 'multiperspective', 'hyperscape', 'flowr',
+    december = ['memor', 'surround', 'loopmap', 'mapsplat']
+    expected = {*december, 'mapanything', 'ufm', 'any4d', 'multiperspective', 'hyperscape', 'flowr',
                 'rayfronts', 'raven', 'visafe', 'mapitanywhere', 'splatam', 'anyloc', 'foundloc'}
     highlights = {p['id'] for p in research if p.get('highlighted') is True}
-    if len(research) != 13 or {p['id'] for p in research} != expected:
-        errors.append('Research selection differs from the approved 13 works')
+    if len(research) != len(expected) or {p['id'] for p in research} != expected:
+        errors.append('Research selection differs from the approved works')
     for paper in research:
         if type(paper.get('highlighted')) is not bool:
             errors.append(f'Highlight flag must be a boolean: {paper["id"]}')
@@ -89,15 +90,17 @@ def check():
                 errors.append(f'{path.relative_to(OUT)}: Missing fragment {ref}')
     home = docs.get(OUT / 'index.html')
     if home:
-        expected_order = [(p['id'], p['release_date']) for p in sorted(research, key=lambda p: (p['release_date'], p['id']), reverse=True)]
+        expected_order = [(p['id'], p['release_date']) for p in sorted(research, key=lambda p: p['release_date'][:7], reverse=True)]
         if home.rows != expected_order:
             errors.append('Rendered research is not in release-date order')
+        if [key for key, date_str in expected_order if date_str.startswith('2026-12')] != december:
+            errors.append('Unexpected December 2026 research order')
         if home.highlights != highlights:
             errors.append('Rendered highlights differ from content settings')
         if len(home.tabs) != 7 or len(home.panels) != 7:
             errors.append('Expected seven tabs and panels')
         plain = re.sub(r'<[^>]+>', '', (OUT / 'index.html').read_text())
-        if 'Thanks Jon Barron for the clean template.' not in plain or 'Last updated September 2026.' not in plain:
+        if 'Thanks Jon Barron for the clean template.' not in plain or 'Last updated December 2026.' not in plain:
             errors.append('Footer differs from approved wording')
     for css in (OUT / 'assets/site').glob('*.css'):
         for ref in re.findall(r'url\([\'"]?([^\)\'" ]+)', css.read_text()):
@@ -108,7 +111,7 @@ def check():
             errors.append(f'Missing required file: {path}')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'PASS: {len(docs)} HTML pages, 13 research entries, {len(highlights)} highlights, seven panels, and all local links/assets.')
+    print(f'PASS: {len(docs)} HTML pages, {len(research)} research entries, {len(highlights)} highlights, seven panels, and all local links/assets.')
 
 
 if __name__ == '__main__':

@@ -11,7 +11,7 @@ copy at `assets/pdf/Nikhil_CV.pdf` until it is explicitly replaced.
 - `sections/*.tex`: education, experience, awards, research descriptions and links, press, talks,
   projects, service, and outreach. These are ordinary editable LaTeX files, not generated at build time.
 - `research.bib`: titles, complete author lists, publication dates, and venue/status lines for the
-  13 selected works. The `note` field is the venue/status line shown in the CV. `author+an` marks
+  17 selected works. The `note` field is the venue/status line shown in the CV. `author+an` marks
   the CV author with `me` and equal contributors with `equal`; these annotations control bold text
   and asterisks. Pomelo and Hyperscape use corporate team attribution as public demos.
 
@@ -73,9 +73,9 @@ website's existing GitHub Pages workflow; LaTeX is not a dependency of normal we
 
 Education dates and the full header name follow the September 2026 corrections. The M.S. GPA
 (4.12/4.0) and B.Tech. GPA (8.94/10.0) are retained from the prior CV; no Ph.D. GPA or expected
-graduation date is inferred. The Ph.D. thesis uses the label "Thesis." Appointment and outreach
-dates come from the prior personal CV. Current roles, research, awards, talks, and service use
-the September 2026 notes and the current website. Research descriptions are preserved.
+graduation date is inferred. The Ph.D. thesis uses the label "Thesis." The Meta Research Scientist role began in
+December 2026, following the Visiting Researcher appointment. The December 2026 publications,
+grants, and guest lectures are also listed on the website.
 
 The six sponsored collaborations do not imply a PI title or a specific grant role. The unused
 example awards, cover letter, and resume content shipped with the old Awesome-CV template are

@@ -1,5 +1,234 @@
 [
   {
+    "id": "memor",
+    "short_title": "Memor",
+    "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+    "authors": [
+      "Nikhil Keetha",
+      "Yuchen Zhang",
+      "Johannes Schönberger",
+      "Duncan Zauss",
+      "Manuel Lopez-Antequera",
+      "Mehar Khurana",
+      "Darshil Jariwala",
+      "Minsik Jeon",
+      "Saksham Sharma",
+      "Jay Karhade",
+      "Omar Alama",
+      "Lorenzo Bertoni",
+      "Linfei Pan",
+      "Kevin Sheridan",
+      "Khiem Vuong",
+      "Jensen Zhou",
+      "Christian Richardt",
+      "Peter Hedman",
+      "Samuel Rota Bulò",
+      "Shubham Tulsiani",
+      "Sebastian Scherer",
+      "Wenshan Wang",
+      "Deva Ramanan",
+      "Peter Kontschieder"
+    ],
+    "release_date": "2026-12-23",
+    "venue": "arXiv preprint · 2026",
+    "url": "https://facebookresearch.github.io/memor/",
+    "summary": "Pretraining one visual memory for spatial intelligence. Scaling geometric pretraining improves 4D tracking, 3D language grounding, robot navigation, and novel view synthesis, all with the same frozen backbone.",
+    "highlighted": true,
+    "links": [
+      [
+        "Project",
+        "https://facebookresearch.github.io/memor/"
+      ],
+      [
+        "Paper",
+        "https://arxiv.org/abs/2612.38632"
+      ],
+      [
+        "Code",
+        "https://github.com/facebookresearch/memor"
+      ],
+      [
+        "Model",
+        "https://huggingface.co/facebook/memor"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/2135484631084331108"
+      ]
+    ],
+    "sources": [
+      "https://facebookresearch.github.io/memor/",
+      "https://arxiv.org/abs/2612.38632",
+      "https://facebookresearch.github.io/memor/contributions.html",
+      "https://x.com/Nik__V__/status/2135484631084331108"
+    ],
+    "media": {
+      "poster": "/assets/media/memor.webp",
+      "video": "/assets/media/memor.mp4",
+      "width": 640,
+      "height": 360,
+      "alt": "Colored trajectories trace a dancer’s motion in 3D as Memor tracks points across video frames."
+    }
+  },
+  {
+    "id": "surround",
+    "short_title": "SURROUND",
+    "title": "SURROUND: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
+    "authors": [
+      "Khiem Vuong",
+      "Nikhil Keetha",
+      "Johannes Schönberger",
+      "Lorenzo Bertoni",
+      "Christian Richardt",
+      "Samuel Rota Bulò",
+      "Deva Ramanan",
+      "Srinivasa Narasimhan",
+      "Peter Kontschieder",
+      "Peter Hedman"
+    ],
+    "release_date": "2026-12-14",
+    "venue": "arXiv preprint · 2026",
+    "url": "https://facebookresearch.github.io/surround/",
+    "summary": "Turn one or more perspective images into an immersive 360° video along any camera trajectory. Persistent 3D conditioning guides video generation through panoramic renders of the reconstructed scene.",
+    "highlighted": true,
+    "links": [
+      [
+        "Project",
+        "https://facebookresearch.github.io/surround/"
+      ],
+      [
+        "Paper",
+        "https://arxiv.org/abs/2612.22924"
+      ],
+      [
+        "Code",
+        "https://github.com/facebookresearch/surround"
+      ],
+      [
+        "Model",
+        "https://huggingface.co/facebook/surround"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/2131437542801326236"
+      ]
+    ],
+    "sources": [
+      "https://facebookresearch.github.io/surround/",
+      "https://arxiv.org/abs/2612.22924",
+      "https://x.com/Nik__V__/status/2131437542801326236"
+    ],
+    "media": {
+      "poster": "/assets/media/surround.webp",
+      "video": "/assets/media/surround.mp4",
+      "width": 640,
+      "height": 360,
+      "alt": "SURROUND generates a panoramic view of a lakeside garden from a single photo, with the camera path shown in an inset."
+    }
+  },
+  {
+    "id": "loopmap",
+    "short_title": "LoopMap",
+    "title": "LoopMap: Structure-from-Motion by Looping a Feedforward Transformer",
+    "authors": [
+      "Linfei Pan",
+      "Samuel Rota Bulò",
+      "Nikhil Keetha",
+      "Duncan Zauss",
+      "Yuchen Zhang",
+      "Manuel Lopez-Antequera",
+      "Peter Hedman",
+      "Peter Kontschieder",
+      "Johannes Schönberger"
+    ],
+    "release_date": "2026-12-07",
+    "venue": "arXiv preprint · 2026",
+    "url": "https://facebookresearch.github.io/loopmap/",
+    "summary": "Scaling test-time compute for 3D reconstruction by looping a pretrained feedforward transformer. Iterative refinement outperforms classical and learned Structure-from-Motion baselines on average across 23 datasets.",
+    "highlighted": true,
+    "links": [
+      [
+        "Project",
+        "https://facebookresearch.github.io/loopmap/"
+      ],
+      [
+        "Paper",
+        "https://arxiv.org/abs/2612.10865"
+      ],
+      [
+        "Code",
+        "https://github.com/facebookresearch/loopmap"
+      ],
+      [
+        "Model",
+        "https://huggingface.co/facebook/loopmap"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/2129946111410614629"
+      ]
+    ],
+    "sources": [
+      "https://facebookresearch.github.io/loopmap/",
+      "https://arxiv.org/abs/2612.10865",
+      "https://x.com/Nik__V__/status/2129946111410614629"
+    ],
+    "media": {
+      "poster": "/assets/media/loopmap.webp",
+      "video": "/assets/media/loopmap.mp4",
+      "width": 640,
+      "height": 360,
+      "alt": "LoopMap refines the KITTI and LaMAR camera paths side by side, followed by 3D flythroughs and benchmark results."
+    }
+  },
+  {
+    "id": "mapsplat",
+    "short_title": "MapSplat",
+    "title": "MapSplat: Feed-Forward Geometry Beyond Visible Surfaces",
+    "authors": [
+      "Mehar Khurana",
+      "Nikhil Keetha",
+      "Khiem Vuong",
+      "Marcel Schreiber",
+      "Tarasha Khurana",
+      "Deva Ramanan"
+    ],
+    "release_date": "2026-12-15",
+    "venue": "3DV 2027",
+    "url": "https://meharkhurana03.github.io/mapsplat/",
+    "summary": "From 2.5D to 2.6D reconstruction. Supervising 3D Gaussians with rendered depth maps from input and novel viewpoints enables feedforward geometry models to reconstruct partially occluded surfaces.",
+    "highlighted": false,
+    "links": [
+      [
+        "Project",
+        "https://meharkhurana03.github.io/mapsplat/"
+      ],
+      [
+        "Paper",
+        "https://arxiv.org/abs/2612.25145"
+      ],
+      [
+        "Code",
+        "https://github.com/meharkhurana03/mapsplat"
+      ],
+      [
+        "Model",
+        "https://huggingface.co/mehark/mapsplat"
+      ]
+    ],
+    "sources": [
+      "https://meharkhurana03.github.io/mapsplat/",
+      "https://arxiv.org/abs/2612.25145"
+    ],
+    "media": {
+      "poster": "/assets/media/mapsplat.webp",
+      "video": "/assets/media/mapsplat.mp4",
+      "width": 640,
+      "height": 360,
+      "alt": "Depth maps from MapSplat and MapAnything compared along a camera path, followed by depth supervision from input and novel views."
+    }
+  },
+  {
     "id": "multiperspective",
     "short_title": "Pomelo",
     "title": "Pomelo: Multi-Perspective Generative Model",
@@ -61,11 +290,16 @@
       [
         "Demo",
         "https://huggingface.co/spaces/theairlabcmu/Any4D"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/1999532845786710166"
       ]
     ],
     "sources": [
       "https://any-4d.github.io/",
-      "https://arxiv.org/abs/2512.10935"
+      "https://arxiv.org/abs/2512.10935",
+      "https://x.com/Nik__V__/status/1999532845786710166"
     ],
     "media": {
       "poster": "/assets/media/any4d.webp",
@@ -173,11 +407,16 @@
       [
         "Demo",
         "https://huggingface.co/spaces/facebook/map-anything"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/1968316841618518371"
       ]
     ],
     "sources": [
       "https://map-anything.github.io/",
-      "https://arxiv.org/abs/2509.13414"
+      "https://arxiv.org/abs/2509.13414",
+      "https://x.com/Nik__V__/status/1968316841618518371"
     ],
     "media": {
       "poster": "/assets/media/mapanything.webp",
@@ -230,11 +469,16 @@
       [
         "Demo",
         "https://huggingface.co/spaces/infinity1096/UFM"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/1932874070783123545"
       ]
     ],
     "sources": [
       "https://uniflowmatch.github.io/",
-      "https://arxiv.org/abs/2506.09278"
+      "https://arxiv.org/abs/2506.09278",
+      "https://x.com/Nik__V__/status/1932874070783123545"
     ],
     "media": {
       "poster": "/assets/media/ufm.webp",
@@ -502,11 +746,16 @@
       [
         "Video",
         "https://youtu.be/jWLI-OFp3qU"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/1731840557553496410"
       ]
     ],
     "sources": [
       "https://spla-tam.github.io/",
-      "https://arxiv.org/abs/2312.02126"
+      "https://arxiv.org/abs/2312.02126",
+      "https://x.com/Nik__V__/status/1731840557553496410"
     ],
     "media": {
       "poster": "/assets/media/splatam.webp",
@@ -596,12 +845,17 @@
       [
         "Video",
         "https://youtu.be/ITo8rMInatk"
+      ],
+      [
+        "Thread",
+        "https://x.com/Nik__V__/status/1686814252026286080"
       ]
     ],
     "sources": [
       "https://anyloc.github.io/",
       "https://arxiv.org/abs/2308.00688",
-      "https://ieeexplore.ieee.org/document/10361537/"
+      "https://ieeexplore.ieee.org/document/10361537/",
+      "https://x.com/Nik__V__/status/1686814252026286080"
     ],
     "media": {
       "poster": "/assets/media/anyloc.webp",

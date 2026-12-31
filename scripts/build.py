@@ -52,8 +52,10 @@ def research_row(paper):
         author = f'<strong>{escape(name)}</strong>' if name == 'Nikhil Keetha' else escape(name)
         if name in paper.get('equal_contribution', []):
             author += '<sup aria-label="equal contribution">*</sup>'
-        authors.append(author)
-    byline = ', '.join(authors) if authors else escape(paper['team'])
+        separator = ', ' if authors else ''
+        authors.append(f'<span class="author">{separator}{author}</span>')
+    byline = (f'<span class="author-list" id="{paper["id"]}-authors">{"".join(authors)}</span>'
+              if authors else escape(paper['team']))
     media = paper['media']
     visual = (f'<img src="{escape(media["poster"])}" alt="{escape(media["alt"])}" '
               f'width="{media["width"]}" height="{media["height"]}" loading="lazy" decoding="async">')
@@ -97,10 +99,10 @@ def homepage():
     body += '<nav class="tabs" aria-label="Sections">' + ''.join(
         f'<a class="tab" id="tab-{id}" href="#{id}">{label}</a>' for id, label in TABS) + '</nav>'
     sections = {}
-    sections['featured-research'] = ('<p class="section-intro">Selected work, newest first. '
+    sections['featured-research'] = ('<p class="section-intro">Selected work by month of release. '
         + link('Full publication list on Google Scholar', profile['scholar']) + '.</p>'
         + '<div class="research-list">'
-        + ''.join(research_row(p) for p in sorted(research, key=lambda p: (p['release_date'], p['id']), reverse=True))
+        + ''.join(research_row(p) for p in sorted(research, key=lambda p: p['release_date'][:7], reverse=True))
         + '</div><p class="selected-note">A few works are <span class="highlight-key">highlighted</span>. '
           '* indicates equal contribution.</p>')
     sections['awards'] = activities(data['awards'])
